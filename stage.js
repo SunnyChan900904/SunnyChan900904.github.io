@@ -12,8 +12,8 @@ const onScroll=()=>{
   out=p; hello.style.opacity=clamp(1-p*4); hello.style.visibility=p>.25?'hidden':''; white.style.opacity=clamp((p-.86)/.1);
   const c=con.getBoundingClientRect(); if(c.top<innerHeight&&r.bottom<0) put(B); else if(r.bottom>0) put(A);
   // scrolling moves in until the laptop screen fills the window
-  if(host===A&&p){const z=p*p*(3-2*p), W=who.offsetWidth, H=stage.clientHeight, sw=W*.5078, sh=W*.2988, K=Math.max(innerWidth/sw,H/sh)*1.12,
-    k=Math.exp(Math.log(K)*z), cx=who.offsetLeft, cy=who.offsetTop+W*.8675, m=(k-1)/(K-1);
+  if(host===A&&p){const z=p*p*(3-2*p), W=who.offsetWidth, H=stage.clientHeight, sw=W*.6069, sh=W*.3757, K=Math.max(innerWidth/sw,H/sh)*1.12,
+    k=Math.exp(Math.log(K)*z), cx=who.offsetLeft, cy=who.offsetTop+W*1.0058, m=(k-1)/(K-1);
     who.style.transform=`translate(${((innerWidth/2-cx)*m).toFixed(1)}px,${((H/2-cy)*m).toFixed(1)}px) scale(${k.toFixed(4)})`; lapin.style.opacity=clamp(1-(p-.45)/.25)}
   else{who.style.transform='';lapin.style.opacity=''}
 };

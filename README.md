@@ -1,4 +1,4 @@
-# Sunny Chan, product analyst
+# Sunny Chan, data and product
 
 My portfolio: https://sunnychan900904.github.io/
 
