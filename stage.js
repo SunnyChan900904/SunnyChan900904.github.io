@@ -57,4 +57,5 @@ const tick=t=>{
 addEventListener('scroll',onScroll,{passive:true}); addEventListener('resize',onScroll);
 paintSun(); onScroll(); if(!still) requestAnimationFrame(tick);
 makeGaze($('cv'),innerWidth<700,still).then(g=>{G=g; g.frame(0); who.classList.add('live'); window.__gaze=g; if(still) addEventListener('resize',()=>g.frame(0))}).catch(e=>console.warn('Portrait stays still:',e.message));
+$('mail').onclick=()=>{const ok=()=>{$('cp').firstChild.textContent='Copied. '};navigator.clipboard?navigator.clipboard.writeText('sunnychan0904@gmail.com').then(ok).catch(()=>{}):0};
 }

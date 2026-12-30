@@ -1,0 +1,31 @@
+typed,place_id
+"New York, NY",1
+"New York, New York, United States",1
+"(KJFK) New York, New York, United States",1
+"Los Angeles, CA",2
+"Los Angeles, California, United States",2
+"(KLAX) Los Angeles, California, United States",2
+"Miami, FL",3
+"Miami, Florida, United States",3
+"(KMIA) Miami, Florida, United States",3
+"Las Vegas, NV",4
+"Las Vegas, Nevada, United States",4
+"(KLAS) Las Vegas, Nevada, United States",4
+"Chicago, IL",5
+"Chicago, Illinois, United States",5
+"(KORD) Chicago, Illinois, United States",5
+"Dallas, TX",6
+"Dallas, Texas, United States",6
+"(KDFW) Dallas, Texas, United States",6
+"Denver, CO",7
+"Denver, Colorado, United States",7
+"(KDEN) Denver, Colorado, United States",7
+"Seattle, WA",8
+"Seattle, Washington, United States",8
+"(KSEA) Seattle, Washington, United States",8
+"Boston, MA",9
+"Boston, Massachusetts, United States",9
+"(KBOS) Boston, Massachusetts, United States",9
+"Atlanta, GA",10
+"Atlanta, Georgia, United States",10
+"(KATL) Atlanta, Georgia, United States",10

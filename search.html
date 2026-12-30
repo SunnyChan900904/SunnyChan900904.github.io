@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why couldn’t the search box recognize real places? Sunny Chan</title>
+<meta name="description" content="How 52% of typed searches failed to match a known place, and the search box change that followed.">
+<meta property="og:title" content="Why couldn’t the search box recognize real places?"><meta property="og:description" content="How 52% of typed searches failed to match a known place, and the search box change that followed."><meta property="og:type" content="article"><meta property="og:url" content="https://sunnychan900904.github.io/search.html"><meta property="og:image" content="https://sunnychan900904.github.io/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css?v=3">
+</head>
+<body>
+<nav id="nav" aria-label="Sections"><a href="index.html">Sunny</a><a href="index.html#cases">Cases</a><a href="index.html#experience">Experience</a><a href="index.html#more">More work</a><a href="index.html#contact">Contact</a></nav>
+<main>
+<header class="top"><div class="in"><a class="back" href="index.html#cases">All cases</a>
+  <div class="hd"><div><h1>Why couldn’t the search box recognize real places?</h1></div><div><p class="big">52%</p><p>of 360,497 typed searches didn’t match a known airport or city.</p></div></div>
+  <dl class="facts"><div><dt>Where</dt><dd>Data science intern, private-aviation marketplace (name withheld), 2026</dd></div><div><dt>My role</dt><dd>Analysis and product requirements. Internship. Engineering built the fix.</dd></div><div><dt>Tools</dt><dd>SQL, Python, requirements document</dd></div></dl></div></header>
+<section class="band case"><div class="in"><div class="try" id="t-search"></div><div><p class="lead">Cleaning the data could fix about 72% of the failures. The rest needed a different search box.</p>
+  <dl class="tell"><div><dt>What I checked</dt><dd>I matched every typed place against a reference list, grouped the failures by cause, and tested how five other travel sites handle a bad entry.</dd></div><div><dt>What I found</dt><dd>28% were entries like “Spain”, which no cleanup can turn into an airport. The failures mostly didn’t explain the “0 flights” pages: match rates were about two points apart for searches with and without results.</dd></div><div><dt>What changed</dt><dd>I wrote the requirements for a picker that only accepts real places, and engineering built it.</dd></div><div><dt>What’s next</dt><dd>My internship ended before post-launch results. The plan was to compare 14 days before and after, and flag a drop of over 5% in trips searched per person.</dd></div></dl></div></div></section>
+<section class="band proof"><div class="in"><h2>See how the check works</h2><p>The company’s data and queries stay private, so this is a rebuilt example on 2,000 made-up searches. Its percentages are not the company’s.</p><div class="pg"><div class="card"><h3>The query</h3><pre tabindex="0">-- Why does a typed place fail to match? One row per reason.
+WITH attempted AS (            -- both sides filled in, so a match was possible
+  SELECT search_id, typed_from, typed_to
+  FROM searches
+  WHERE typed_from &lt;&gt; &#x27;&#x27; AND typed_to &lt;&gt; &#x27;&#x27;
+),
+typed_places AS (
+  SELECT search_id, typed_from AS typed FROM attempted
+  UNION ALL
+  SELECT search_id, typed_to FROM attempted
+),
+labeled AS (
+  SELECT t.search_id,
+    CASE
+      WHEN p.place_id IS NOT NULL THEN &#x27;Matches the list&#x27;
+      WHEN a.place_id IS NOT NULL THEN &#x27;Real place, written another way&#x27;
+      WHEN b.typed IS NOT NULL    THEN &#x27;Too broad to be one place&#x27;
+      ELSE &#x27;Not recognized&#x27;
+    END AS reason
+  FROM typed_places t
+  LEFT JOIN places p        ON p.label = t.typed
+  LEFT JOIN place_aliases a ON a.typed = t.typed
+  LEFT JOIN broad_terms b   ON b.typed = t.typed
+)
+SELECT reason,
+       COUNT(*) AS entries,
+       ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 1) AS pct
+FROM labeled
+GROUP BY reason
+ORDER BY entries DESC;</pre><div class="links"><a href="proof/search/why_places_fail.sql" download>Download the query</a><a href="proof/search/searches.csv" download>Download the made-up data</a></div></div>
+<div class="card"><h3>What it returns</h3><div class="tw"><table><tr><th>Reason</th><th class="n">Entries</th><th class="n">Share</th></tr><tr><td>Matches the list</td><td class="n">2,585</td><td class="n">71.4%</td></tr><tr><td>Real place, written another way</td><td class="n">614</td><td class="n">17.0%</td></tr><tr><td>Too broad to be one place</td><td class="n">318</td><td class="n">8.8%</td></tr><tr><td>Not recognized</td><td class="n">103</td><td class="n">2.8%</td></tr></table></div><p style="margin-top:16px">Each reason needs a different fix. Cleanup recovers the second row. Only a better search box prevents the third.</p></div>
+<div class="card w"><h3>Rules I asked for in the new search box</h3><ol><li>Typed text is never saved as a place. The person has to pick a real one.</li><li>If nothing matches, the box says why. It doesn’t quietly clear itself.</li><li>A likely typo gets a suggestion, but the person confirms it. A wrong guess could send them to the wrong airport.</li><li>A broad entry, such as a state, shows a grouped list of its airports.</li></ol></div>
+<div class="card w"><h3>A measure that can’t fail tells you nothing</h3><div class="tw"><table style="min-width:560px"><tr><th>First idea</th><th>The problem</th><th>Used instead</th></tr><tr><td>Unmatched searches fall from 52% to 0%.</td><td>A picker makes that 0% by design, even if people hate using it.</td><td>Share of searches that find a real place on the first try.</td></tr><tr><td>People send fewer searches.</td><td>That happens when search works, and also when people give up.</td><td>Different trips searched per person, with retries counted once.</td></tr></table></div></div></div></div></section>
+</main>
+<footer class="next"><div class="in"><div><p>Next case</p><a class="h" href="promotion.html">Did the promotion cause the sales?</a></div><a class="btn on" href="mailto:sunnychan0904@gmail.com">Email me</a></div></footer>
+<script src="work.js?v=3"></script>
+</body>
+</html>

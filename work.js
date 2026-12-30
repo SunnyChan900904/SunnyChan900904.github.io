@@ -4,7 +4,7 @@ const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>({
 const bar=(n,v,max,l,h)=>`<div${h?' class="hot"':''}><span>${n}</span><i><u style="width:${v/max*100}%"></u></i><em>${l}</em></div>`;
 // Ask first, then show the evidence. replies[i] answers choice i.
 function call(id,q,choices,replies,show){
- const el=$(id); el.innerHTML=`<h3>${q}</h3><div class="ask">${choices.map((c,i)=>`<button data-c="${i}">${c}</button>`).join('')}</div><p class="fine">Make your call to see the evidence.</p>`;
+ const el=$(id); if(!el) return; el.innerHTML=`<h3>${q}</h3><div class="ask">${choices.map((c,i)=>`<button data-c="${i}">${c}</button>`).join('')}</div><p class="fine">Make your call to see the evidence.</p>`;
  el.onclick=e=>{const b=e.target.closest('[data-c]'); if(!b) return; el.onclick=null;
   el.innerHTML=`<p class="say2" tabindex="-1">${replies[+b.dataset.c]}</p><div class="ev"></div>`; show(el.querySelector('.ev')); el.querySelector('.say2').focus({preventScroll:true})};
 }
@@ -41,10 +41,10 @@ call('t-promo','People who saw the promotion bought more. Did it work?',['Yes, c
 
 /* 3. inventory */
 call('t-stock','You run a small store. Which forecast do you order from?',['The one with the smallest error','The one that’s cheapest to run'],
- ['That was XGBoost. It cost 1.0% more than a simple four-week average.','Right, and which one that is depends on your costs.'],
- el=>{let h=0,u=0;const r=[[["Poisson regression","$17,735","11.4% less than a four-week average."],["Poisson regression","$26,859","7.0% less than a four-week average."]],[["Four-week average","$28,186","The simple method wins, so a complex model isn’t worth adopting."],["Poisson regression","$38,342","12.4% less than a four-week average."]]];
+ ['That was XGBoost. It cost about as much as a simple four-week average.','Right. Change the costs to see how much it saves.'],
+ el=>{let h=0,u=0;const r=[[["Poisson regression","$17,736","11.1% less than a four-week average."],["Poisson regression","$27,131","8.9% less than a four-week average."]],[["Too close to call","$27,926","Poisson was 6.3% cheaper than a four-week average, but the range includes zero."],["Poisson regression","$38,334","12.1% less than a four-week average."]]];
   const s=(n,v,l)=>`<p style="font-weight:600;margin-bottom:6px">${l}</p><div class="seg" role="group" aria-label="${l}">${['Low','High'].map((t,k)=>`<button data-${n}="${k}" aria-pressed="${v===k}">${t}</button>`).join('')}</div>`;
-  const draw=()=>{const x=r[h][u];el.innerHTML=`${s('h',h,'Cost of holding stock')}${s('u',u,'Cost of a missed sale')}<div class="res" aria-live="polite">Cheapest to run<div class="win">${x[0]}</div><p><b>${x[1]}</b> over 26 weeks. ${x[2]}</p></div><p class="fine">Simulated on 2017 orders with assumed stock and costs.</p>`};
+  const draw=()=>{const x=r[h][u];el.innerHTML=`${s('h',h,'Cost of holding stock')}${s('u',u,'Cost of a missed sale')}<div class="res" aria-live="polite">Cheapest to run<div class="win">${x[0]}</div><p><b>${x[1]}</b> with Poisson over 26 weeks. ${x[2]}</p></div><p class="fine">Simulated on 2017 orders with assumed stock and costs.</p>`};
   el.onclick=e=>{const b=e.target.closest('button');if(!b)return;let q;if(b.dataset.h){h=+b.dataset.h;q=`[data-h="${h}"]`}else if(b.dataset.u){u=+b.dataset.u;q=`[data-u="${u}"]`}if(q){draw();el.querySelector(q).focus({preventScroll:true})}};draw();
  });
 
@@ -53,5 +53,4 @@ call('t-ai','“How many crashes happened in San Francisco?” The AI has read f
  ['It reads well, but a count from five search results looks like a citywide fact.','Right. It says why, and gives the query that would answer it.'],
  el=>{el.innerHTML=`<div class="chat"><p class="q">How many crashes happened in San Francisco?</p><p class="a">Cannot answer. Five search results can’t support a citywide count. Here is the query that would.</p></div><div class="br">${bar('No documents',3.56,6,'3.56')}${bar('With search, first prompt',5.33,6,'5.33')}${bar('With search, revised prompt',5.78,6,'5.78',1)}</div><p class="fine">Average score out of 6 on nine fixed questions. The answer is shortened from a saved output.</p>`});
 
-$('mail').onclick=()=>{const ok=()=>{$('cp').firstChild.textContent='Copied. '};navigator.clipboard?navigator.clipboard.writeText('sunnychan0904@gmail.com').then(ok).catch(()=>{}):0};
 }

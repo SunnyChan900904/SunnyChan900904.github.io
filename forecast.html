@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which forecast should a small store trust? Sunny Chan</title>
+<meta name="description" content="Seven ways to forecast demand, compared by what they cost a small store to run.">
+<meta property="og:title" content="Which forecast should a small store trust?"><meta property="og:description" content="Seven ways to forecast demand, compared by what they cost a small store to run."><meta property="og:type" content="article"><meta property="og:url" content="https://sunnychan900904.github.io/forecast.html"><meta property="og:image" content="https://sunnychan900904.github.io/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css?v=3">
+</head>
+<body>
+<nav id="nav" aria-label="Sections"><a href="index.html">Sunny</a><a href="index.html#cases">Cases</a><a href="index.html#experience">Experience</a><a href="index.html#more">More work</a><a href="index.html#contact">Contact</a></nav>
+<main>
+<header class="top"><div class="in"><a class="back" href="index.html#cases">All cases</a>
+  <div class="hd"><div><h1>Which forecast should a small store trust?</h1></div><div><p class="big">−11%</p><p>simulated running cost, compared with ordering from a four-week average.</p></div></div>
+  <dl class="facts"><div><dt>Where</dt><dd>Team coursework, Data-Driven Consulting, USC, 2026</dd></div><div><dt>My role</dt><dd>Problem, cost scenarios and recommendation. Team of five.</dd></div><div><dt>Tools</dt><dd>Python, scikit-learn, XGBoost, Streamlit</dd></div></dl></div></header>
+<section class="band case"><div class="in"><div class="try" id="t-stock"></div><div><p class="lead">The most accurate forecast wasn’t the cheapest one to run a store on.</p>
+  <dl class="tell"><div><dt>My part</dt><dd>I defined the business problem, designed the inventory data and cost scenarios, and wrote the recommendation.</dd></div><div><dt>What we found</dt><dd>XGBoost had the smallest error, yet it cost about as much as a simple average. A missed sale and an extra unit don’t cost a store the same.</dd></div><div><dt>What changed</dt><dd>We picked the forecast by what its mistakes cost. Cash tied up in stock fell about 27%, with almost the same demand filled.</dd></div><div><dt>What’s next</dt><dd>These are simulations on 2017 orders with assumed costs, so I’d pilot it on a few products in one real store.</dd></div></dl></div></div></section>
+<section class="band proof"><div class="in"><h2>Does the saving hold up?</h2><p>Our presentation reported one number for each cost scenario. A later check ran the same simulation with finer steps and added a 95% range.</p><div class="pg"><div class="card w"><h3>Saving from the Poisson forecast, against a four-week average</h3><div class="iv" style="--z:20.0%"><div class="" title="Low storage cost, low missed-sale cost: 11.1% (95% interval 6.4% to 15.3%)"><span>Low storage cost, low missed-sale cost</span><span class="pl"><u style="left:45.6%;width:35.6%"></u><i style="left:64.4%"></i></span><em>11.1%<small>6.4% to 15.3%</small></em></div><div class="maybe" title="High storage cost, low missed-sale cost: 6.3% (95% interval -1.6% to 13.3%)"><span>High storage cost, low missed-sale cost</span><span class="pl"><u style="left:13.6%;width:59.6%"></u><i style="left:45.2%"></i></span><em>6.3%<small>−1.6% to 13.3%</small></em></div><div class="" title="Low storage cost, high missed-sale cost: 8.9% (95% interval 4% to 13.2%)"><span>Low storage cost, high missed-sale cost</span><span class="pl"><u style="left:36.0%;width:36.8%"></u><i style="left:55.6%"></i></span><em>8.9%<small>4% to 13.2%</small></em></div><div class="" title="High storage cost, high missed-sale cost: 12.1% (95% interval 7.3% to 16.2%)"><span>High storage cost, high missed-sale cost</span><span class="pl"><u style="left:49.2%;width:35.6%"></u><i style="left:68.4%"></i></span><em>12.1%<small>7.3% to 16.2%</small></em></div></div><p class="fine">Dot: simulated saving. Bar: 95% interval from resampling products 10,000 times. Gray line: no saving. Hollow dot: the range includes zero.</p></div>
+<div class="card"><h3>What the check corrected</h3><p>We first reported that the simple average won when storage was expensive. That came from planning with only 41 demand levels. With 201 levels, Poisson came out 6.3% cheaper there, but the range includes zero, so that scenario is too close to call.</p></div>
+<div class="card"><h3>Try it yourself</h3><p>The dashboard lets a store enter its own costs and see which forecast is cheapest to run. It uses the original settings, so its totals differ slightly from the check.</p><div class="links"><a href="https://inventory-model-advisor.streamlit.app/">Open the live dashboard</a></div></div></div></div></section>
+</main>
+<footer class="next"><div class="in"><div><p>Next case</p><a class="h" href="assistant.html">When should an AI assistant say no?</a></div><a class="btn on" href="mailto:sunnychan0904@gmail.com">Email me</a></div></footer>
+<script src="work.js?v=3"></script>
+</body>
+</html>

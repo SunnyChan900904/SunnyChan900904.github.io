@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Did the promotion cause the sales? Sunny Chan</title>
+<meta name="description" content="A randomized holdout test on 84K users that measured what a promotion really added.">
+<meta property="og:title" content="Did the promotion cause the sales?"><meta property="og:description" content="A randomized holdout test on 84K users that measured what a promotion really added."><meta property="og:type" content="article"><meta property="og:url" content="https://sunnychan900904.github.io/promotion.html"><meta property="og:image" content="https://sunnychan900904.github.io/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css?v=3">
+</head>
+<body>
+<nav id="nav" aria-label="Sections"><a href="index.html">Sunny</a><a href="index.html#cases">Cases</a><a href="index.html#experience">Experience</a><a href="index.html#more">More work</a><a href="index.html#contact">Contact</a></nav>
+<main>
+<header class="top"><div class="in"><a class="back" href="index.html#cases">All cases</a>
+  <div class="hd"><div><h1>Did the promotion cause the sales?</h1></div><div><p class="big">+15%</p><p>more purchases because of the promotion, measured on 84K users.</p></div></div>
+  <dl class="facts"><div><dt>Where</dt><dd>Monetization and data analysis intern, Perfect Corp, 2023 to 2024</dd></div><div><dt>My role</dt><dd>Test design and analysis. Internship.</dd></div><div><dt>Tools</dt><dd>Randomized holdout test, SQL</dd></div></dl></div></header>
+<section class="band case"><div class="in"><div class="try" id="t-promo"></div><div><p class="lead">Some of those people were going to buy anyway. A group that never saw the promotion shows how many.</p>
+  <dl class="tell"><div><dt>What I checked</dt><dd>I designed a randomized holdout test and compared purchases between people who saw the promotion and people who didn’t.</dd></div><div><dt>What I found</dt><dd>The promotion added 15%, a statistically significant lift. Counting every purchase would have credited it with sales it didn’t create.</dd></div><div><dt>Related work</dt><dd>I ran pricing experiments on AI headshots. Revenue from that feature grew 34%, and one test set the new default pricing page.</dd></div><div><dt>What’s next</dt><dd>I’d follow both groups for longer, to see whether the promotion created new purchases or only moved them earlier.</dd></div></dl></div></div></section>
+<section class="band proof"><div class="in"><h2>Why the size of the test matters</h2><p>The company’s data stays private, so these are made-up users with the same 15% lift. The ranges below are not the real test’s results.</p><div class="pg"><div class="card w"><h3>The same 15% lift, from two test sizes</h3><div class="iv" style="--z:20.0%"><div class="maybe" title="10,000 people: 15.2% (95% interval -2.3% to 35.8%)"><span>10,000 people</span><span class="pl"><u style="left:15.4%;width:76.2%"></u><i style="left:50.4%"></i></span><em>+15.2%<small>−2.3% to 35.8%</small></em></div><div class="" title="80,000 people: 15% (95% interval 8.5% to 21.9%)"><span>80,000 people</span><span class="pl"><u style="left:37.0%;width:26.8%"></u><i style="left:50.0%"></i></span><em>+15.0%<small>8.5% to 21.9%</small></em></div></div><p class="fine">Dot: measured lift. Bar: 95% interval. Gray line: no effect. Made-up data with a 5% purchase rate in the holdout group.</p><p>With 10,000 people, the range includes zero, so the lift could be luck. With 80,000, it can’t easily be explained that way. That’s why I look at the range before the headline.</p></div>
+<div class="card w"><h3>The query</h3><pre tabindex="0">-- How many extra purchases did the promotion cause, and how sure is that?
+WITH totals AS (
+  SELECT
+    SUM(CASE WHEN saw_promotion = 1 THEN 1 ELSE 0 END) * 1.0 AS n_shown,
+    SUM(CASE WHEN saw_promotion = 0 THEN 1 ELSE 0 END) * 1.0 AS n_held_out,
+    SUM(CASE WHEN saw_promotion = 1 THEN purchased ELSE 0 END) * 1.0 AS buys_shown,
+    SUM(CASE WHEN saw_promotion = 0 THEN purchased ELSE 0 END) * 1.0 AS buys_held_out
+  FROM users
+),
+ratio AS (
+  SELECT
+    (buys_shown / n_shown) / (buys_held_out / n_held_out) AS rr,
+    SQRT(1 / buys_shown - 1 / n_shown + 1 / buys_held_out - 1 / n_held_out) AS se
+  FROM totals
+)
+SELECT
+  ROUND(CAST(100 * (rr - 1) AS NUMERIC), 1)                    AS lift_pct,
+  ROUND(CAST(100 * (rr * EXP(-1.96 * se) - 1) AS NUMERIC), 1)  AS low_95,
+  ROUND(CAST(100 * (rr * EXP( 1.96 * se) - 1) AS NUMERIC), 1)  AS high_95
+FROM ratio;</pre><div class="links"><a href="proof/promotion/holdout_lift.sql" download>Download the query</a><a href="proof/promotion/users.csv" download>Download the 10,000 made-up users</a></div></div></div></div></section>
+</main>
+<footer class="next"><div class="in"><div><p>Next case</p><a class="h" href="forecast.html">Which forecast should a small store trust?</a></div><a class="btn on" href="mailto:sunnychan0904@gmail.com">Email me</a></div></footer>
+<script src="work.js?v=3"></script>
+</body>
+</html>
